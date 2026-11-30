@@ -87,7 +87,10 @@ public final class ChainExecutor<T> {
     }
 
     /**
-     * 执行前钩子，常用于埋点、开启日志追踪。
+     * 产出结果前钩子，常用于埋点、收尾统计。
+     *
+     * <p>注意：链上步骤在方法被调用时即已执行，本钩子要到 {@code execute()} 才运行，
+     * 拦不住前面已经跑过的步骤；需要前置检查请放到链首的 {@code validate} 里。
      */
     public ChainExecutor<T> onBefore(Consumer<ChainContext<T>> hook) {
         this.beforeHook = hook;

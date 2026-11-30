@@ -80,7 +80,7 @@ if (!result.isSuccess()) {
 | `validateAnnotations()` | 按模型上的 Bean Validation 注解校验 |
 | `process(Consumer<ChainContext<T>>)` | 业务处理；抛 `CustomValidationException` 可按自定义提示语中断 |
 | `useTransaction(Consumer<ChainContext<T>>)` | 事务包裹，异常即记录为回滚并中断链路 |
-| `onBefore` / `onAfter` / `onError` | AOP 式钩子；`onAfter` 成败都跑且其异常不污染结果 |
+| `onBefore` / `onAfter` / `onError` | AOP 式钩子，均在 `execute()` 内运行；`onAfter` 成败都跑且其异常不污染结果 |
 | `execute()` | 产出 `ChainResult`：`isSuccess` / `getErrorMessage` / `getData` / `getContext` / `getLogs` / `getElapsedMillis` |
 
 ## 与 .NET 版的差异
@@ -94,6 +94,7 @@ if (!result.isSuccess()) {
 
 ## 注意事项
 
+- 步骤在方法被调用时就即时执行，`execute()` 只做汇总；`onBefore` 因此拦不住前面已跑过的步骤，前置检查请放链首的 `validate`。
 - 执行器实例非线程安全，一条链一个实例，不要复用或跨线程共享。
 - 失败即短路：错误产生后所有后续步骤直接跳过，`execute()` 保留第一条错误信息。
 - 钩子里不要再抛业务异常，`onAfter` / `onError` 的异常会被吞掉。
