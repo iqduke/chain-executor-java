@@ -6,6 +6,8 @@
 
 ## 引入
 
+未发布到中央仓库。先在本仓库目录执行 `mvn clean install`（见下方「构建」）安装到本地仓库，再引入：
+
 ```xml
 <dependency>
     <groupId>com.iqduke</groupId>
